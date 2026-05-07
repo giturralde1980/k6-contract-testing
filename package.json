@@ -1,0 +1,31 @@
+{
+  "name": "k6-contract-testing",
+  "version": "1.0.0",
+  "description": "Contract testing project using k6 and TypeScript",
+  "scripts": {
+    "build": "webpack",
+    "build:watch": "webpack --watch",
+    "test": "npm run build && k6 run dist/users-api.test.js",
+    "test:users": "npm run build && k6 run dist/users-api.test.js",
+    "test:posts": "npm run build && k6 run dist/posts-api.test.js",
+    "test:all": "npm run build && for f in dist/*.test.js; do k6 run \"$f\"; done",
+    "test:staging": "npm run build && ENVIRONMENT=staging k6 run dist/users-api.test.js",
+    "explore:sf": "npm run build && k6 run --env SF_LOGIN_URL=$SF_LOGIN_URL --env SF_CLIENT_ID=$SF_CLIENT_ID --env SF_CLIENT_SECRET=$SF_CLIENT_SECRET --env SF_API_VERSION=$SF_API_VERSION --env SF_OBJECT=${SF_OBJECT:-Case} dist/sf-explore.js",
+    "test:sf:accounts": "npm run build && k6 run --env SF_LOGIN_URL=$SF_LOGIN_URL --env SF_CLIENT_ID=$SF_CLIENT_ID --env SF_CLIENT_SECRET=$SF_CLIENT_SECRET --env SF_API_VERSION=$SF_API_VERSION dist/sf-accounts.test.js",
+    "test:sf:contacts": "npm run build && k6 run --env SF_LOGIN_URL=$SF_LOGIN_URL --env SF_CLIENT_ID=$SF_CLIENT_ID --env SF_CLIENT_SECRET=$SF_CLIENT_SECRET --env SF_API_VERSION=$SF_API_VERSION dist/sf-contacts.test.js",
+    "test:sf": "npm run build && bash scripts/test-sf.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["k6", "contract-testing", "typescript", "api-testing"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/k6": "^1.7.0",
+    "clean-webpack-plugin": "^4.0.0",
+    "glob": "^13.0.6",
+    "ts-loader": "^9.5.7",
+    "typescript": "^6.0.3",
+    "webpack": "^5.106.2",
+    "webpack-cli": "^7.0.2"
+  }
+}
